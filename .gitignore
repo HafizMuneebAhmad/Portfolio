@@ -1,0 +1,21 @@
+# Claude ki UI/UX Pro Max skill files (sirf aapke computer ke liye)
+.claude/
+
+# Private ya secret files — kabhi GitHub par na jayen
+.env
+.env.*
+*-private.*
+private/
+
+# Vercel CLI ka local folder (project IDs)
+.vercel/
+
+# Node / system / editor files
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

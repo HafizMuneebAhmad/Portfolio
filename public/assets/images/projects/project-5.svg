@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+<rect width="640" height="400" fill="#4a4e69"/>
+<circle cx="580" cy="40" r="160" fill="#c9ada7" fill-opacity=".18"/>
+<circle cx="40" cy="380" r="120" fill="#f2e9e4" fill-opacity=".12"/>
+<g transform="translate(70 50)">
+<rect width="500" height="320" rx="16" fill="#ffffff"/>
+<path d="M16 0h468a16 16 0 0 1 16 16v24H0V16A16 16 0 0 1 16 0z" fill="#f2e9e4"/>
+<circle cx="24" cy="20" r="6" fill="#4a4e69" fill-opacity=".5"/><circle cx="44" cy="20" r="6" fill="#4a4e69" fill-opacity=".5"/><circle cx="64" cy="20" r="6" fill="#4a4e69" fill-opacity=".5"/>
+<text x="30" y="92" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="30" fill="#22223b">WeatherNow</text>
+<rect x="30" y="110" width="200" height="10" rx="5" fill="#f2e9e4"/>
+<rect x="30" y="130" width="150" height="10" rx="5" fill="#f2e9e4"/>
+<rect x="30" y="158" width="110" height="32" rx="16" fill="#4a4e69"/>
+<rect x="30" y="220" width="200" height="70" rx="10" fill="#f2e9e4" fill-opacity=".5"/>
+</g>
+<rect x="300" y="280" width="40" height="60" rx="6" fill="#c9ada7" fill-opacity="0.55"/><rect x="360" y="240" width="40" height="100" rx="6" fill="#c9ada7" fill-opacity="0.67"/><rect x="420" y="260" width="40" height="80" rx="6" fill="#c9ada7" fill-opacity="0.79"/><rect x="480" y="220" width="40" height="120" rx="6" fill="#c9ada7" fill-opacity="0.91"/>
+</svg>

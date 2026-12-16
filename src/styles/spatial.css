@@ -1,0 +1,197 @@
+/* The glass, optical rim and glare sit on the backing plane. Applying filters
+   to that plane keeps the card itself free to preserve its 3D descendants. */
+.spatial-plane {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  --content-z: 22px;
+  z-index: 0;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.spatial-plane::before {
+  inset: -1px;
+  z-index: -1;
+  padding: 0;
+  mask: none;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(137deg, #b4f5ff17, transparent 38%, #9679f519) padding-box,
+    linear-gradient(var(--glass-fill), var(--glass-fill)) padding-box,
+    linear-gradient(135deg, #6feaffaa, #7c98c92b 43%, #a185ff9c) border-box;
+  box-shadow: inset 1px 1px 1px #edffff40, 0 15px 44px -28px #0adcf86b, 0 13px 58px -27px #9270fa69;
+  backdrop-filter: blur(20px) saturate(145%);
+}
+.spatial-plane::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at var(--glare-x) var(--glare-y), #8befff30, transparent 51%),
+    radial-gradient(ellipse at 100% 100%, #a585fa18, transparent 57%);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.spatial-control {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  position: relative;
+  box-shadow: inset 0 1px #dcfaff40, 0 4px 10px -6px #8b5cf6;
+}
+.spatial-control::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at var(--glare-x) var(--glare-y), #c8faff4d, transparent 75%);
+  opacity: 0;
+  transition: opacity .23s;
+}
+.spatial-control:not(.bright, .nav-link, .modal-close) {
+  border: 1px solid color-mix(in srgb, var(--ice) 26%, transparent);
+}
+.spatial-control.case-open {
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.modal-close.spatial-control { position: absolute; }
+.faq-list summary.spatial-control { padding: 12px; border-radius: 8px; }
+.faq-list details + details { margin-top: 8px; padding-top: 8px; }
+.faq-contact { padding: clamp(18px, 2vw, 28px); }
+.faq-contact a, .quick a, .case-links a, .hud-foot .socials a {
+  padding: 5px 9px;
+  border-radius: 8px;
+}
+
+.dock {
+  position: fixed;
+  z-index: 15;
+  bottom: max(17px, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 40px;
+  --glass-fill: rgba(14,20,35,.9);
+}
+.dock a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border-radius: 24px;
+  font-size: .75rem;
+  color: #c0cada;
+  white-space: nowrap;
+}
+.dock a:hover, .dock a[aria-current] { color: #e0feff; }
+.dock .icon { width: 15px; height: 15px; }
+.dock[data-avoiding-cta]:not(:focus-within) { visibility: hidden; }
+.dock-indicator {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  border-radius: 24px;
+  pointer-events: none;
+  background: linear-gradient(120deg, #46889460, #59689c62);
+  border: 1px solid #94dce37e;
+  transition: transform .38s cubic-bezier(.17,.87,.21,1.08), width .36s ease;
+}
+.hero-space {
+  display: grid;
+  align-content: end;
+  min-height: clamp(410px, 35vw, 535px);
+}
+#core-anchor {
+  inset: 0 0 77px;
+  overflow: clip;
+}
+.topology-caption {
+  justify-self: center;
+  width: min(100%, 510px);
+  padding: 11px 15px 10px;
+  border-radius: 16px;
+  --glass-fill: #10192ad6;
+}
+.scene-control {
+  position: static;
+  color: #d4ecf6;
+  font-size: .7rem;
+}
+.scene-control button { margin-left: auto; }
+.agent-legend { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 7px; }
+.agent-legend li { display: flex; align-items: center; gap: 5px; color: #d1dcea; font-size: .73rem; white-space: nowrap; }
+.agent-legend li::before { content: ""; width: 5px; height: 5px; background: var(--node-color); rotate: 45deg; }
+.topology-caption p { margin-top: 7px; color: var(--quiet); font: .65rem var(--mono); }
+.agent-label {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  transform: translate(-50%, -145%);
+  background: #091223e8;
+  border: 1px solid color-mix(in srgb, var(--node-color) 55%, transparent);
+  border-radius: 5px;
+  color: var(--white);
+  padding: 2px 6px;
+  font: .65rem var(--mono);
+}
+@media (min-width: 960px) { [data-webgl=ready] .agent-label { display: block; } }
+@media (hover:hover) and (pointer:fine) and (min-width:768px) {
+  [data-motion=live] .spatial-plane {
+    overflow: visible;
+    transform-style: preserve-3d;
+    transform: perspective(1050px) translateY(calc(-1 * var(--lift))) rotateX(var(--rx)) rotateY(var(--ry));
+  }
+  [data-motion=live] .spatial-plane::before { transform: translateZ(-1px); }
+  [data-motion=live] :is(.project-body,.bio,.contact > div,.topology-caption .scene-control) {
+    transform-style: preserve-3d;
+  }
+  [data-motion=live] :is(.spatial-plane,.project-body,.contact > div) > :not(.dock-indicator,.project-body,.contact-details,.contact > div) {
+    transition: translate .28s cubic-bezier(.18,.82,.2,1);
+  }
+  [data-motion=live] :is(.spatial-plane[data-lit],.project-frame[data-lit] .spatial-plane) > :not(.dock-indicator,.project-body,.contact-details,.contact > div),
+  [data-motion=live] :is(.project-frame[data-lit] .project-body,.contact[data-lit] > div) > * {
+    translate: 0 0 var(--content-z);
+  }
+  [data-motion=live] .cover { --content-z: 34px; }
+  [data-motion=live] :is(.case-open,.hero-actions,.contact-details a) { --content-z: 28px; }
+  [data-motion=live] :is(.spatial-plane[data-lit],.project-frame[data-lit] .spatial-plane,.spatial-control[data-lit])::after { opacity: 1; }
+  [data-motion=live] .spatial-control {
+    transform: perspective(350px) translateY(calc(-.3 * var(--lift))) rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d;
+  }
+  [data-motion=live] .spatial-control[data-lit] > .icon { transform: translateZ(18px); }
+  [data-motion=live] .spatial-control:active { scale: .97; }
+}
+[data-motion=still] *, [data-motion=still] *::before, [data-motion=still] *::after {
+  scroll-behavior: auto !important;
+  transition-duration: 0s !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition: none !important; animation: none !important; }
+}
+@media (max-width:1100px) { .dock a { padding: 9px 11px; } }
+@media (max-width:767px) {
+  .hero-space { min-height: clamp(365px, 73vw, 460px); }
+  .dock { gap: 0; padding: 5px; max-width: calc(100% - 20px); }
+  .dock a { width: clamp(34px,10.7vw,54px); height: 39px; padding: 6px; }
+  .dock a span { display: none; }
+  .dock a .icon { width: 17px; height: 17px; }
+  .dock-indicator { top: 5px; bottom: 5px; }
+}
