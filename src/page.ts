@@ -14,7 +14,7 @@ export function renderPage(app:HTMLElement){
   document.querySelector('meta[name=description]')?.setAttribute('content',d.meta.description)
   app.innerHTML=`
   <header class="mast wrap">
-    <a href="#home" class="brand"><span class="brand-crystal">${icon('crystal')}</span><span><b>${e(p.name)}</b><small>${e(p.roles[0])}</small></span></a>
+    <a href="#home" class="brand"><span class="brand-monogram" aria-hidden="true">${e(p.logo)}</span><span><b>${e(p.name)}</b><small>${e(p.roles[0])}</small></span></a>
     <div class="mast-actions"><span class="availability"><i></i>${e(p.availability)}</span><a data-magnet class="resume" href="${e(p.cv)}" download="${e(p.cvFileName)}">${icon('download')} Resume</a></div>
   </header>
   <main id="main">

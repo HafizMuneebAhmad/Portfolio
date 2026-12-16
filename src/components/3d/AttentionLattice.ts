@@ -8,6 +8,10 @@ export class AttentionLattice {
   constructor() {
     const width = topology.deckWidth
     const deck = new T.PlaneGeometry(width, width)
+    const thickness = .062
+    const sidewalls = new T.BoxGeometry(width, width, thickness)
+    // Keep the four side faces. The attention shader supplies the top face.
+    sidewalls.setDrawRange(0, 24)
     const tiles: number[] = []
     for (let i = 0; i <= 8; i++) {
       const p = width * (i / 8 - .5)
@@ -20,6 +24,7 @@ export class AttentionLattice {
       plate.rotation.x = -Math.PI / 2
       plate.position.y = -.23 - layer * topology.spacing
       const tint = new T.Color(layer % 2 ? '#8b5cf6' : '#00f0ff')
+      const lower = layer > 0
       const film = new T.ShaderMaterial({
         uniforms: { time: this.pulse, tint: {value:tint}, layer: {value:layer} },
         transparent:true, depthWrite:false, side:T.DoubleSide,
@@ -32,13 +37,24 @@ export class AttentionLattice {
           float attention=exp(-7.*abs(cell.x-cell.y+.16*sin(time*.65+layer)));
           vec2 tile=abs(fract(cell*8.)-.5);
           float inset=1.-smoothstep(.36,.49,max(tile.x,tile.y));
-          gl_FragColor=vec4(mix(vec3(.043,.075,.14),tint,.23+score*.58), .19+inset*(.19*score+.17*attention));
+          float lower=step(.5,layer);
+          float edge=min(min(cell.x,1.-cell.x),min(cell.y,1.-cell.y));
+          float rim=(1.-smoothstep(.004,.024,edge))*lower;
+          vec3 color=mix(vec3(.043,.075,.14),tint,.23+score*.58+lower*.10);
+          gl_FragColor=vec4(mix(color,tint,rim*.77),.19+lower*.065+inset*(.19*score+.17*attention)+rim*.24);
           #include <colorspace_fragment>
         }`
       })
       plate.add(new T.Mesh(deck, film),
-        new T.LineSegments(grid, new T.LineBasicMaterial({color:tint, transparent:true, opacity:.29, depthWrite:false})),
+        new T.LineSegments(grid, new T.LineBasicMaterial({color:tint, transparent:true, opacity:lower ? .42 : .29, depthWrite:false})),
         new T.LineSegments(new T.EdgesGeometry(deck), new T.LineBasicMaterial({color:tint, transparent:true, opacity:.76, depthWrite:false})))
+      if (lower) {
+        const sides = new T.Mesh(sidewalls, new T.MeshBasicMaterial({
+          color:tint, transparent:true, opacity:.43, depthWrite:false
+        }))
+        sides.position.z = -thickness / 2
+        plate.add(sides)
+      }
       this.group.add(plate)
     }
     this.group.rotation.y = Math.PI / 4

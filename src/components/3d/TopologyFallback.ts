@@ -9,10 +9,19 @@ export function topologyFallback(canvas:HTMLCanvasElement) {
   const width = 235
   for (let layer = topology.layers - 1; layer >= 0; layer--) {
     const y = 82 + layer*28
+    if (layer > 0) {
+      const depth = 7
+      ctx.beginPath()
+      ctx.moveTo(-width,y); ctx.lineTo(0,y+77); ctx.lineTo(width,y)
+      ctx.lineTo(width,y+depth); ctx.lineTo(0,y+77+depth)
+      ctx.lineTo(-width,y+depth); ctx.closePath()
+      ctx.fillStyle = layer%2 ? '#563d92' : '#176178'
+      ctx.fill()
+    }
     ctx.beginPath()
     ctx.moveTo(-width,y); ctx.lineTo(0,y-77); ctx.lineTo(width,y); ctx.lineTo(0,y+77); ctx.closePath()
     ctx.fillStyle = layer%2 ? '#211846' : '#0b2336'
-    ctx.strokeStyle = layer%2 ? '#8b5cf6' : '#00b4cc'
+    ctx.strokeStyle = layer%2 ? '#b497ff' : '#67e9ff'
     ctx.fill(); ctx.stroke()
     ctx.globalAlpha = .36
     for (let i=1;i<8;i++) {

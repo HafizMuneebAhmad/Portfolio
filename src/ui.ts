@@ -7,7 +7,6 @@ export function element<T extends Element = HTMLElement>(selector: string, scope
 }
 
 const paths: Record<string, string> = {
-  crystal: '<path d="m12 1 9 7-3 10-6 5-7-6L3 8zM12 1 8 9l4 14 4-14zM3 8l5 1 4-4 4 4 5-1M5 17l3-8m10 9-2-9"/>',
   home: '<path d="m3 11 9-8 9 8v9h-6v-6H9v6H3z"/>',
   projects: '<rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="15" width="7" height="6" rx="2"/><rect x="14" y="15" width="7" height="6" rx="2"/>',
   skills: '<ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-35 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(42 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
